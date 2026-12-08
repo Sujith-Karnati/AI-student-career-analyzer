@@ -1,0 +1,20 @@
+@"
+# Environment variables and API keys
+.env
+
+# Virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Test cache
+.pytest_cache/
+
+# VS Code settings
+.vscode/
+
+# Generated student assessment data
+career_assessment.json
+"@ | Set-Content .gitignore
