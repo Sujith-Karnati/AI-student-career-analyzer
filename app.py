@@ -168,6 +168,7 @@ with st.form("student_profile_form"):
     )
 
 
+
 # ==========================================
 # 5. FORM VALIDATION AND ANALYSIS
 # ==========================================
@@ -233,32 +234,38 @@ if submitted:
             "target_role": target_role.strip()
         }
 
-        
-try:
-    with st.spinner("Analyzing your profile... Please wait."):
+        # Generate career assessment
+        try:
 
-        assessment = analyze_student(student_data)
+            with st.spinner("Analyzing your profile... Please wait."):
 
-        st.session_state["assessment"] = assessment
-        st.session_state["student_name"] = student_name
+                assessment = analyze_student(student_data)
 
-    st.success("Career assessment generated successfully!")
+                st.session_state["assessment"] = assessment
+                st.session_state["student_name"] = student_name
 
-except ValidationError as error:
-    st.error("The student profile or AI response has invalid data.")
-    st.write("Please check the submitted information.")
-    st.exception(error)
+            st.success("Career assessment generated successfully!")
 
-except ValueError as error:
-    st.error("A validation error occurred.")
-    st.exception(error)
+        except ValidationError as error:
 
-except Exception as error:
-    st.error(
-        "Unable to generate the career assessment. "
-        "Please check your API connection and try again."
-    )
-    st.exception(error)
+            st.error(
+                "The student profile or AI response has invalid data."
+            )
+            st.write("Please check the submitted information.")
+            st.exception(error)
+
+        except ValueError as error:
+
+            st.error("A validation error occurred.")
+            st.exception(error)
+
+        except Exception as error:
+
+            st.error(
+                "Unable to generate the career assessment. "
+                "Please check your API connection and try again."
+            )
+            st.exception(error)
 
 
 
